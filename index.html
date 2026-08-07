@@ -1,1 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSM AUTO AND SERVICES | MINING & AUTOMOTIVE SPECIALISTS</title>
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiUFNNIEFVVE8gQU5EIFNFUlZJQ0VTIiwic2hvcnRfbmFtZSI6IlBTTUFVVEEiLCAic3RhcnRfdXJsIjoiIiwgImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMwMDZCYzQiLCJ0aGVtZV9jb2xvciI6IiMwMDRCOTQiLCJpY29ucyI6W3sic3JjIjoiaHR0cHM6Ly9pLmlhYi5jby9uZCBCUFRSTUcvSU1HLTiwdjkwNzA5LVdBMDAwMC5wbmciLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dfQ==">
+<meta name="theme-color" content="#004B94">
+<link rel="apple-touch-icon" href="https://i.ibb.co/NdBRTRCd/IMG-20260709-WA0000.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f5f5f5;--card:#fff;--accent:#006BC4;--accent2:#004B94;--green:#00b894;--blue:#004B94;--purple:#6c5ce7;--text:#2d3436;--muted:#636e72;--border:#dfe6e9;--shadow:0 2px 8px rgba(0,0,0,0.1);--danger:#d63031}
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}body{margin:0;background:var(--bg);color:var(--text)}
+html, body{overflow-x:hidden; width:100%}
+.header{background:linear-gradient(90deg,#004B94,#006BC4);padding:12px;color:#fff;position:sticky;top:0;z-index:99;box-shadow:var(--shadow)}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.logo{width:50px;height:50px;border-radius:12px;background:#fff;padding:3px;object-fit:cover}
+.search-box{flex:1;background:#fff;border-radius:25px;padding:8px 15px;display:flex;align-items:center}
+.search-box input{border:none;outline:none;width:100%;background:transparent;color:#000}
+.nav-cats{display:flex;gap:15px;overflow-x:auto;margin-top:10px;padding-bottom:5px;padding-right:15px}
+.nav-cats button{background:rgba(255,255,255,0.2);border:none;color:#fff;padding:6px 12px;border-radius:20px;font-weight:600;cursor:pointer;white-space:nowrap}
+#clientView .nav-cats button{background:#fff!important;color:#2d3436!important;border:1px solid #dfe6e9!important;opacity:1!important;font-weight:600!important;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+#clientView .nav-cats button:hover{background:var(--accent)!important;color:#fff!important;transform:translateY(-1px)}
+#clientView .nav-cats button.active{background:var(--accent)!important;color:#fff!important;border:1px solid var(--accent)!important;border-bottom:3px solid #000!important;font-weight:800!important;box-shadow:0 2px 6px rgba(0,107,196,0.3)}
+.container{max-width:100%;margin:0 auto;padding:10px}
+.banner{background:linear-gradient(135deg,#004B94,#006BC4);color:#fff;padding:20px;border-radius:15px;text-align:center;margin:15px 0;font-weight:800;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;min-height:380px;background:var(--card);border-radius:12px;padding:10px;box-shadow:var(--shadow);position:relative;overflow-wrap:anywhere;word-break:break-word}
+.card h4{margin:8px 0;font-size:13px;height:auto;min-height:36px;overflow:hidden}
+.price{color:var(--accent);font-weight:800;font-size:16px;margin-top:auto}
+.btn-cart,.btn-oos{margin-top:8px}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+.card-imgs{display:flex;gap:4px;margin-top:5px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.card-imgs::-webkit-scrollbar{height:4px}
+.card-imgs::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+.card-imgs img{width:45px;height:45px;border-radius:6px;object-fit:cover;flex-shrink:0;cursor:pointer;border:2px solid transparent}
+.card-imgs img.active{border:2px solid var(--accent)}
+.old-price{text-decoration:line-through;color:var(--muted);font-size:11px}
+.stock{font-size:10px;color:var(--green)}
+.stock-low{color:var(--danger);font-weight:700}
+.btn-cart{background:var(--accent);color:#fff;border:none;width:100%;padding:8px;border-radius:8px;font-weight:700;cursor:pointer}
+.btn-oos{background:#ccc;color:#fff;border:none;width:100%;padding:8px;border-radius:8px;font-weight:700;cursor:not-allowed}
+.qty-controls{display:flex;gap:5px;align-items:center;margin-top:8px}
+.qty-btn{background:var(--accent);color:#fff;border:none;width:32px;height:32px;border-radius:8px;font-weight:800;cursor:pointer;font-size:16px}
+.qty-text{background:#f5f5f5;border:1px solid var(--border);padding:6px 10px;border-radius:8px;font-weight:700;min-width:40px;text-align:center}
+.admin{background:#fff;padding:15px;border-radius:12px;margin:15px 0;box-shadow:var(--shadow);overflow-x:hidden}
+.login-box{max-width:400px;margin:40px auto;background:#fff;padding:25px;border-radius:15px;box-shadow:var(--shadow)}
+.login-box h2{text-align:center;color:var(--accent)}
+.role-badge{padding:4px 10px;border-radius:15px;font-size:10px;font-weight:800;color:#fff}
+.role-ceo{background:var(--purple)}.role-manager{background:var(--blue)}.role-sales{background:var(--accent2)}.role-reception{background:var(--green)}
+.tabs{display:flex;gap:8px;border-bottom:2px solid var(--border);margin-bottom:15px;overflow-x:auto;padding-right:10px}
+.tab{padding:10px 15px;cursor:pointer;font-weight:600;white-space:nowrap}
+.tab.active{border-bottom:3px solid var(--accent);color:var(--accent)}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid var(--border);border-radius:8px}
+.btn{background:var(--accent);color:#fff;border:none;padding:10px 15px;border-radius:8px;font-weight:700;cursor:pointer}
+.btn-blue{background:var(--blue)}.btn-green{background:var(--green)}.btn-purple{background:var(--purple)}.btn-gray{background:var(--muted)}.btn-danger{background:var(--danger)}
+.cart-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px;box-shadow:0 -2px 10px rgba(0,0,0,0.2);display:none;z-index:100}
+.loading{text-align:center;padding:40px}
+.error{color:var(--accent);text-align:center;padding:10px}
+.admin-search{margin:10px 0 15px 0}
+.order-card{background:#fff;padding:12px;border-radius:10px;margin:10px 0;border-left:4px solid var(--accent);overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}
+.stat-card{background:linear-gradient(135deg,#004B94,#006BC4);color:#fff;padding:15px;border-radius:10px;text-align:center}
+.stat-card h4{margin:0;font-size:24px}
+.install-banner{background:var(--blue);color:#fff;padding:12px;border-radius:10px;margin:10px 0;text-align:center;display:none;animation:slideDown 0.3s}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)}}
+.client-header{text-align:center;padding:15px;background:linear-gradient(90deg,#004B94,#006BC4);color:#fff}
+.brand-tag{background:#e3f2fd;padding:4px 8px;border-radius:15px;font-size:10px;margin:2px 2px;display:inline-block}
+.client-link{margin:15px 0;padding:12px;background:#e3f2fd;border-radius:10px;text-align:center;font-size:12px}
+.bank-info{background:#e3f2fd;border-left:4px solid var(--accent);padding:10px;border-radius:8px;margin:10px 0;font-size:12px}
+.site-footer{background:#2d3436;color:#fff;padding:15px 10px;text-align:center;margin-top:20px;font-size:11px;line-height:1.4}
+.footer-title{font-size:12px;font-weight:700;margin-bottom:4px}
+.footer-line{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:3px 0}
+.footer-line a{color:#64b5f6;text-decoration:none;font-size:11px}
+.footer-line a:hover{text-decoration:underline}
+.footer-copy{margin-top:4px;font-size:9px;opacity:0.7}
+.dark-mode{--bg:#1a1a1a;--card:#2d3436;--text:#fff;--border:#444}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);display:none;justify-content:center;align-items:center;z-index:999}
+.modal-content{background:var(--card);padding:20px;border-radius:15px;width:90%;max-width:400px}
+.portfolio-link{display:inline-block;margin-right:8px;margin-top:5px;font-size:11px;color:var(--accent);text-decoration:underline}
+.wa-choice{margin-top:10px;padding:10px;background:#f5f5f5;border-radius:8px}
+.wa-choice label{display:flex;align-items:center;gap:8px;margin:5px 0;font-weight:600;cursor:pointer}
+.vin-result{background:#e8f5e9;padding:10px;border-radius:8px;margin-top:10px;font-size:12px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
 
+<div id="installBanner" class="install-banner">
+  📲 <b>Install PSM AUTO App</b> - Request repairs faster
+  <button class="btn" style="padding:5px 10px;margin-left:10px;background:#fff;color:var(--blue)" id="installBtn">Install</button>
+  <button onclick="document.getElementById('installBanner').style.display='none'" style="background:none;border:none;color:#fff;font-size:18px;float:right">x</button>
+</div>
+
+<div id="quickInvoiceModal" class="modal"> <div class="modal-content"> <h3>🧾 Quick Invoice - Walk In</h3> <input type="text" id="quickInvName" placeholder="Customer Name"> <input type="tel" id="quickInvPhone" placeholder="Customer Phone"> <input type="email" id="quickInvEmail" placeholder="Customer Email"> <input type="text" id="quickInvItem" placeholder="Service Name"> <input type="number" id="quickInvQty" placeholder="Qty" value="1"> <input type="number" id="quickInvPrice" placeholder="Price R"> <label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input type="checkbox" id="quickInvTax"> Add 15% VAT</label> <label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input type="checkbox" id="quickInvPaid" checked> Mark as PAID</label> <button class="btn" onclick="downloadQuickInvoice()" style="width:100%">Download Invoice PDF</button> <button class="btn-gray" onclick="document.getElementById('quickInvoiceModal').style.display='none'" style="width:100%;margin-top:8px">Cancel</button> </div> </div>
+<div id="invoiceModal" class="modal"> <div class="modal-content"> <h3>📄 Edit Invoice Details</h3> <input type="text" id="invCustName" placeholder="Customer Name"> <input type="tel" id="invCustPhone" placeholder="Customer Phone"> <input type="email" id="invCustEmail" placeholder="Customer Email"> <input type="text" id="invCustAddress" placeholder="Customer Address"> <label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input type="checkbox" id="invTaxToggle"> Add 15% VAT</label> <label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input type="checkbox" id="invPaidToggle"> Mark as PAID</label> <button class="btn" onclick="downloadFinalInvoice()" style="width:100%">Download Invoice PDF</button> <button class="btn-gray" onclick="document.getElementById('invoiceModal').style.display='none'" style="width:100%;margin-top:8px">Cancel</button> </div> </div>
+<div id="customerModal" class="modal"> <div class="modal-content"> <h3>Customer Details</h3> <input type="text" id="custName" placeholder="Your Name"> <input type="tel" id="custPhone" placeholder="Your Phone Number"> <input type="email" id="custEmail" placeholder="Your Email Address"> <div class="bank-info"><b>🏦 Banking Details:</b><br>Standard Bank<br>Account: PSM AUTO AND SERVICES<br>Acc No: 0000010278202576<br>Branch: Burgersfort, 051001<br><b>📞 079 909 7420 | 079 614 1463 | 0793022406</b><br><b>📧 psm.auto.services@gmail.com</b><br><small>Payment due within 15 days. Parts warranty 6 months. Labour warranty 3 months.</small></div> <div id="waChoiceContainer"></div> <button class="btn" onclick="sendQuote()" style="width:100%">Request via WhatsApp</button> <button class="btn-gray" onclick="document.getElementById('customerModal').style.display='none'" style="width:100%;margin-top:8px">Cancel</button> </div> </div>
+
+<div id="clientView" style="display:none">
+  <div class="client-header">
+    <img src="https://i.ibb.co/NdBRTRCd/IMG-20260709-WA0000.jpg" class="logo" style="margin:0 auto">
+    <h2>PSM AUTO AND SERVICES PTY LTD</h2>
+    <p style="font-size:12px;margin:5px 0">A Family Legacy of Keeping You Moving</p>
+    <div class="search-box" style="max-width:500px;margin:10px auto"><input type="text" id="clientSearchInput" placeholder="Search services..." onkeyup="searchProducts()"></div>
+  </div>
+  <div class="container">
+    <div class="client-link"><b>📲 Share this with customers:</b><br><code id="clientLink"></code></div>
+    <div class="banner">🚛 MINING & AUTOMOTIVE MACHINERY SPECIALISTS 🚛</div>
+    <div class="bank-info"><b>📍 Address:</b> No 291 Mathabatha Lekgwareng, Lebowakgomo 0733<br><b>🏷️ Specialists:</b> CAT | Bell | Volvo | JCB | Komatsu | Auto</div>
+    <div class="bank-info"><b>🏦 Bank:</b> Standard Bank | Acc: 0000010278202576 | Branch: Burgersfort, 051001</div>
+    <div class="nav-cats">
+      <button onclick="filterCat('Automotive', event)">Automotive</button>
+      <button onclick="filterCat('Mine Trucks', event)">Mine Trucks</button>
+      <button onclick="filterCat('Excavators', event)">Excavators</button>
+      <button onclick="filterCat('TLB', event)">TLB & Backhoe</button>
+      <button onclick="filterCat('Graders', event)">Graders & Dozers</button>
+      <button onclick="filterCat('Support', event)">Support Equipment</button>
+    </div>
+    <h2 style="margin:20px 0">📋 Services & Pricing</h2>
+    <div class="grid" id="clientProductGrid"><div class="loading">Loading services...</div></div>
+  </div>
+  <div class="cart-bar" id="clientCartBar">
+    <b>Cart: <span id="clientCartCount">0</span> | Total: R<span id="clientCartTotal">0</span></b>
+    <button class="btn" onclick="openCustomerModal()">Request Service</button>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-title">PSM AUTO AND SERVICES (PTY) LTD</div>
+    <div class="footer-line">Reg: 2021/492989/07 | 📧 <a href="mailto:psm.auto.services@gmail.com">psm.auto.services@gmail.com</a></div>
+    <div class="footer-line">📞 079 909 7420 | 079 614 1463 | 0793022406</div>
+    <div class="footer-line">📍 No 291 Mathabatha Lekgwareng, Lebowakgomo 0733</div>
+    <div class="footer-line">🏦 Standard Bank: 0000010278202576 | Branch: 051001</div>
+    <div class="footer-copy">© 2026 PSM AUTO AND SERVICES. A Family Legacy of Keeping You Moving.</div>
+  </footer>
+</div>
+
+<div id="loginScreen">
+  <div class="login-box">
+    <img src="https://i.ibb.co/NdBRTRCd/IMG-20260709-WA0000.jpg" style="width:90px;margin:0 auto;display:block;border-radius:15px">
+    <h2>PSM AUTO BIZPORTAL</h2>
+    <div id="loginError" class="error"></div>
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button class="btn" onclick="doLogin()" style="width:100%">Login</button>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+  <div class="header">
+    <div class="header-top">
+      <img src="https://i.ibb.co/NdBRTRCd/IMG-20260709-WA0000.jpg" class="logo">
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search services..." onkeyup="searchProducts()"></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn" style="padding:5px 10px;font-size:12px;background:#fff;color:var(--blue)" onclick="toggleDark()">🌙</button>
+        <span class="role-badge" id="userRole">ADMIN</span><button class="btn" style="padding:5px 10px;font-size:12px" onclick="logout()">Logout</button>
+      </div>
+    </div>
+    <div class="nav-cats">
+      <button onclick="filterCat('Automotive', event)">Automotive</button>
+      <button onclick="filterCat('Mine Trucks', event)">Mine Trucks</button>
+      <button onclick="filterCat('Excavators', event)">Excavators</button>
+      <button onclick="filterCat('TLB', event)">TLB & Backhoe</button>
+      <button onclick="filterCat('Graders', event)">Graders & Dozers</button>
+      <button onclick="filterCat('Support', event)">Support Equipment</button>
+    </div>
+  </div>
+  <div class="container">
+    <div class="banner">🚛 MINING & AUTOMOTIVE MACHINERY SPECIALISTS 🚛</div>
+    <div class="admin" id="adminPanel">
+      <div class="tabs">
+        <div class="tab active" onclick="showTab('dashboard', this)">Dashboard</div>
+        <div class="tab" onclick="showTab('products', this)">Services</div>
+        <div class="tab" onclick="showTab('stock', this)">Stock</div>
+        <div class="tab" onclick="showTab('orders', this)">Requests</div>
+        <div class="tab" id="usersTab" onclick="showTab('users', this)">Users</div>
+        <div class="tab" onclick="showTab('reports', this)">Reports</div>
+      </div>
+      <div id="tab-dashboard">
+        <h3>📊 Dashboard</h3>
+        <div class="stats">
+          <div class="stat-card"><h4 id="statProducts">0</h4><small>Total Services</small></div>
+          <div class="stat-card"><h4 id="statStock">0</h4><small>Total Requests</small></div>
+          <div class="stat-card"><h4 id="statOrders">0</h4><small>Pending Requests</small></div>
+        </div>
+        <div class="bank-info"><b>🏦 Business Account:</b> Standard Bank 0000010278202576 | Branch: 051001<br><b>📱 Orders WhatsApp:</b> 079 302 2406</div>
+        <button class="btn-blue" onclick="document.getElementById('quickInvoiceModal').style.display='flex'" style="margin-bottom:15px">🧾 Quick Invoice</button>
+        <div class="admin" style="background:#e3f2fd;border-left:4px solid var(--blue);margin-top:15px">
+          <h4>📲 Share Customer Service Link</h4>
+          <p style="font-size:12px;color:var(--muted)">Send this link to customers so they can request services online</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input type="text" id="clientShareLink" readonly style="flex:1;min-width:200px">
+            <button class="btn" onclick="copyClientLink()">Copy</button>
+            <button class="btn-green" onclick="shareClientWhatsApp()">WhatsApp</button>
+          </div>
+        </div>
+      </div>
+      <div id="tab-products" style="display:none">
+        <h3 id="formTitle">➕ Add Service</h3>
+        <button class="btn-purple" onclick="seedDatabase()">⚡ Load PSM Services</button>
+        <input type="text" id="pName" placeholder="Service Name">
+        <select id="pCat">
+          <option>Automotive</option><option>Mine Trucks</option><option>Excavators</option><option>TLB</option><option>Graders</option><option>Support</option>
+        </select>
+        <input type="text" id="pImg" placeholder="Image URL">
+        <input type="number" id="pPrice" placeholder="Price R">
+        <input type="number" id="pOldPrice" placeholder="Old Price R">
+        <input type="number" id="pStock" placeholder="Stock Qty">
+        <textarea id="pDesc" placeholder="Description"></textarea>
+        <div style="display:flex;gap:10px">
+          <button class="btn" id="saveBtn" onclick="saveProduct()" style="flex:1">Save Service</button>
+          <button class="btn-gray" id="cancelBtn" onclick="cancelEdit()" style="flex:1;display:none">Cancel</button>
+        </div>
+        <h3 style="margin-top:20px">📋 Manage Services - Click Edit to change price</h3>
+        <input type="text" id="adminSearch" class="admin-search" placeholder="🔍 Search...">
+        <div id="productList"></div>
+      </div>
+      <div id="tab-stock" style="display:none"><h3>📦 Stock Management</h3><div id="stockList"></div></div>
+      <div id="tab-orders" style="display:none"><h3>📦 Customer Requests</h3><div id="ordersList">Loading requests...</div></div>
+      <div id="tab-users" style="display:none"><h3>👥 Users & Roles</h3><p><b>CEO:</b> ceo@psmautoandservices.co.za</p><p><b>Manager:</b> manager@psmautoandservices.co.za</p><p><b>Reception:</b> reception@psmautoandservices.co.za</p></div>
+      <div id="tab-reports" style="display:none"><h3>📊 Reports</h3><button class="btn-purple" onclick="downloadReport()">Download PDF Report</button> <button class="btn-green" onclick="downloadCSV()">Download CSV Spreadsheet</button></div>
+    </div>
+    <h2 style="margin:20px 0">⭐ Featured Services</h2>
+    <div class="grid" id="productGrid"><div class="loading">Loading services...</div></div>
+  </div>
+  <div class="cart-bar" id="cartBar">
+    <b>Cart: <span id="cartCount">0</span> | Total: R<span id="cartTotal">0</span></b>
+    <button class="btn" onclick="openCustomerModal()">Request Service</button>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-title">PSM AUTO AND SERVICES (PTY) LTD</div>
+    <div class="footer-line">Reg: 2021/492989/07 | 📧 <a href="mailto:psm.auto.services@gmail.com">psm.auto.services@gmail.com</a></div>
+    <div class="footer-line">📞 079 909 7420 | 079 614 1463 | 0793022406</div>
+    <div class="footer-line">📍 No 291 Mathabatha Lekgwareng, Lebowakgomo 0733</div>
+    <div class="footer-line">🏦 Standard Bank: 0000010278202576 | Branch: 051001</div>
+    <div class="footer-copy">© 2026 PSM AUTO AND SERVICES. A Family Legacy of Keeping You Moving.</div>
+  </footer>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getDatabase, ref, set, onValue, remove, get } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+import { getAnalytics } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js';
+const { jsPDF } = window.jspdf;
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB6KmEiDhnV7gPPcuxocpkWHhT3zvh-AM4",
+  authDomain: "psm-auto-and-services.firebaseapp.com",
+  databaseURL: "https://psm-auto-and-services-default-rtdb.firebaseio.com",
+  projectId: "psm-auto-and-services",
+  storageBucket: "psm-auto-and-services.firebasestorage.app",
+  messagingSenderId: "1001184545687",
+  appId: "1:1001184545687:web:4a6397bb09122dca7152d2",
+  measurementId: "G-44L6B3SWZE"
+};
+
+const COMPANY_NAME = "PSM AUTO AND SERVICES (PTY) LTD";
+const COMPANY_REG = "2021/492989/07";
+const COMPANY_BANK = "Standard Bank";
+const COMPANY_ACC = "0000010278202576";
+const COMPANY_BRANCH = "051001";
+const COMPANY_ADDRESS = "No 291 Mathabatha Lekgwareng, Lebowakgomo 0733";
+const COMPANY_EMAIL = "psm.auto.services@gmail.com";
+const COMPANY_PHONE1 = "0799097420";
+const COMPANY_PHONE2 = "0796141463";
+const COMPANY_PHONE3 = "0793022406";
+const COMPANY_LOGO = "https://i.ibb.co/NdBRTRCd/IMG-20260709-WA0000.jpg";
+const BUSINESS_WHATSAPP = "27793022406";
+
+document.addEventListener('DOMContentLoaded', () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const isClientMode = urlParams.has('client');
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const db = getDatabase(app);
+  const auth = getAuth(app);
+  const productsRef = ref(db, 'psm-auto-and-services/categories');
+  const ordersRef = ref(db, 'psm-auto-and-services/requests');
+  let products = {}; let orders = {}; let cart = [];
+  let currentUser = {role:'reception'}; let currentFilter = 'Automotive'; let editingId = null; let deferredPrompt; let currentInvoiceId = null;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('installBanner').style.display = 'block';
+  });
+  setTimeout(()=>{ if(!deferredPrompt) document.getElementById('installBanner').style.display = 'block'; }, 3000);
+
+  document.getElementById('installBtn').onclick = () => {
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => {
+        deferredPrompt = null;
+        document.getElementById('installBanner').style.display = 'none';
+      });
+    } else {
+      alert('Install: Chrome Menu > Install App. Must be on HTTPS to work properly.')
+    }
+  };
+
+  if(isClientMode){
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('clientView').style.display = 'block';
+    document.getElementById('clientLink').innerText = window.location.origin + window.location.pathname + '?client=1';
+  }
+
+  const loginScreen = document.getElementById('loginScreen');
+  const appDiv = document.getElementById('app');
+  const clientProductGrid = document.getElementById('clientProductGrid');
+  const productGrid = document.getElementById('productGrid');
+  const productList = document.getElementById('productList');
+  const stockList = document.getElementById('stockList');
+  const ordersList = document.getElementById('ordersList');
+  const searchInput = document.getElementById('searchInput');
+  const clientSearchInput = document.getElementById('clientSearchInput');
+  const adminSearch = document.getElementById('adminSearch');
+  const cartBar = document.getElementById('cartBar');
+  const clientCartBar = document.getElementById('clientCartBar');
+  const cartCount = document.getElementById('cartCount');
+  const clientCartCount = document.getElementById('clientCartCount');
+  const cartTotal = document.getElementById('cartTotal');
+  const clientCartTotal = document.getElementById('clientCartTotal');
+  const pName = document.getElementById('pName'); const pCat = document.getElementById('pCat');
+  const pImg = document.getElementById('pImg');
+  const pPrice = document.getElementById('pPrice');
+  const pOldPrice = document.getElementById('pOldPrice'); const pStock = document.getElementById('pStock');
+  const pDesc = document.getElementById('pDesc'); const saveBtn = document.getElementById('saveBtn');
+  const cancelBtn = document.getElementById('cancelBtn'); const formTitle = document.getElementById('formTitle');
+  const loginError = document.getElementById('loginError');
+
+  if(adminSearch) adminSearch.addEventListener('keyup', buildProductList);
+  window.doLogin = async () => {
+    loginError.innerText = 'Logging in...';
+    try{
+      await signInWithEmailAndPassword(auth, loginEmail.value, loginPass.value);
+      loginError.innerText = '';
+    } catch(e){
+      loginError.innerText = 'Login failed: ' + e.message
+    }
+  }
+  window.logout = () => { signOut(auth) }
+
+  onAuthStateChanged(auth, async user => {
+    if(isClientMode) return;
+    if(user){
+      let role = 'reception';
+      if(user.email === 'ceo@psmautoandservices.co.za') role = 'ceo';
+      else if(user.email === 'manager@psmautoandservices.co.za') role = 'manager';
+      currentUser = {email: user.email, role: role};
+      loginScreen.style.display = 'none'; appDiv.style.display = 'block';
+      document.getElementById('userRole').innerText = currentUser.role.toUpperCase();
+      document.getElementById('userRole').className = 'role-badge role-' + currentUser.role;
+      if(currentUser.role == 'reception') document.getElementById('usersTab').style.display = 'none';
+
+      const snapshot = await get(productsRef);
+      if(!snapshot.exists()){
+        seedDatabase();
+      }
+
+      buildProductList(); buildStockList(); buildOrders(); updateDashboard(); setClientLink();
+      document.querySelector('.nav-cats button').click();
+    } else { loginScreen.style.display = 'block'; appDiv.style.display = 'none'; }
+  })
+
+  window.showTab = (tab, el) => {
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+    ['dashboard','products','stock','orders','users','reports'].forEach(t=>{
+      document.getElementById('tab-'+t).style.display = t==tab?'block':'none'
+    })
+  }
+
+  onValue(productsRef, snap => { products = snap.val() || {}; renderProducts(); renderClientProducts(); buildProductList(); buildStockList(); updateDashboard(); })
+  onValue(ordersRef, snap => { orders = snap.val() || {}; buildOrders(); updateDashboard(); })
+
+  function updateDashboard(){
+    document.getElementById('statProducts').innerText = Object.keys(products).length;
+    document.getElementById('statStock').innerText = Object.values(products).reduce((a,b)=>a+(b.stock||0),0);
+    document.getElementById('statOrders').innerText = Object.values(orders).filter(o=>o.status=='Pending').length;
+  }
+
+  function getImages(p){ if(!p.img) return [COMPANY_LOGO]; return p.img.split(',').map(s=>s.trim()).filter(s=>s); }
+  window.switchImage = (cardId, imgUrl, thumb) => { document.getElementById('main_'+cardId).src = imgUrl; document.querySelectorAll(`#card_${cardId}.card-imgs img`).forEach(i=>i.classList.remove('active')); thumb.classList.add('active'); }
+
+  function getCartControls(id){
+    let item = cart.find(x=>x.id==id);
+    if(!item) return `<button class="btn-cart" onclick="addToCart('${id}')">Request Now</button>`;
+    return `<div class="qty-controls"><button class="qty-btn" onclick="decreaseQty('${id}')">-</button><div class="qty-text">${item.qty}</div><button class="qty-btn" onclick="addToCart('${id}')">+</button></div>`;
+  }
+
+  function renderClientProducts(){
+    if(!isClientMode) return;
+    clientProductGrid.innerHTML = '';
+    if(Object.keys(products).length === 0){ clientProductGrid.innerHTML = `<p style="text-align:center;grid-column:1/-1">Loading services...</p>`; return; }
+    Object.entries(products).filter(([id,p])=>{ let matchCat = p.category == currentFilter; let matchSearch = p.name.toLowerCase().includes(clientSearchInput.value.toLowerCase()); return matchCat && matchSearch; }).forEach(([id,p])=>{
+      let imgs = getImages(p); let mainImg = imgs[0];
+      let extraImgs = imgs.map((u,i)=>`<img src="${u}" class="${i==0?'active':''}" onclick="switchImage('${id}','${u}',this)" onerror="this.style.display='none'">`).join('');
+      let brands = p.desc? p.desc.split(',').map(b=>`<span class="brand-tag">${b}</span>`).join('') : '';
+      let cartBtn = p.stock > 0? getCartControls(id) : `<button class="btn-oos" disabled>Unavailable</button>`;
+      clientProductGrid.innerHTML += `<div class="card" id="card_${id}"><img id="main_${id}" src="${mainImg}" loading="lazy" onerror="this.onerror=null;this.src='${COMPANY_LOGO}'"><div class="card-imgs">${extraImgs}</div><h4>${p.name}</h4>${brands}<div class="price">R${p.price} ${p.oldPrice? `<span class="old-price">R${p.oldPrice}</span>`:''}</div>${cartBtn}</div>`;
+    })
+  }
+
+  function renderProducts(){
+    if(isClientMode) return;
+    productGrid.innerHTML = '';
+    if(Object.keys(products).length === 0){ productGrid.innerHTML = `<p style="text-align:center;grid-column:1/-1">No services yet. Click "Load PSM Services"</p>`; return; }
+    Object.entries(products).filter(([id,p])=>{ let matchCat = p.category == currentFilter; let matchSearch = p.name.toLowerCase().includes(searchInput.value.toLowerCase()); return matchCat && matchSearch; }).forEach(([id,p])=>{
+      let imgs = getImages(p); let mainImg = imgs[0];
+      let extraImgs = imgs.map((u,i)=>`<img src="${u}" class="${i==0?'active':''}" onclick="switchImage('${id}','${u}',this)" onerror="this.style.display='none'">`).join('');
+      let brands = p.desc? p.desc.split(',').map(b=>`<span class="brand-tag">${b}</span>`).join('') : '';
+      let cartBtn = p.stock > 0? getCartControls(id) : `<button class="btn-oos" disabled>Unavailable</button>`;
+      productGrid.innerHTML += `<div class="card" id="card_${id}"><img id="main_${id}" src="${mainImg}" loading="lazy" onerror="this.onerror=null;this.src='${COMPANY_LOGO}'"><div class="card-imgs">${extraImgs}</div><h4>${p.name}</h4>${brands}<div class="price">R${p.price} ${p.oldPrice? `<span class="old-price">R${p.oldPrice}</span>`:''}</div><div class="stock ${p.stock<10?'stock-low':''}">Stock: ${p.stock}</div>${cartBtn}</div>`;
+    })
+  }
+
+  window.searchProducts = () => { renderProducts(); renderClientProducts(); }
+  window.filterCat = (cat, e) => {
+    currentFilter=cat;
+    renderProducts();
+    renderClientProducts();
+    document.querySelectorAll('.nav-cats button').forEach(b=>b.classList.remove('active'));
+    if(e) e.target.classList.add('active');
+  }
+
+  function buildProductList(){
+    if(currentUser.role == 'reception') return;
+    productList.innerHTML = '';
+    let searchTerm = adminSearch.value.toLowerCase();
+    Object.entries(products).filter(([id,p])=>{ return p.name.toLowerCase().includes(searchTerm) || p.category.toLowerCase().includes(searchTerm) }).forEach(([id,p])=>{
+      productList.innerHTML += `<div style="padding:10px;border:1px solid var(--border);border-radius:8px;margin:5px 0;background:#fafafa"><b>${p.name}</b> - R${p.price} - Stock: ${p.stock} - <small>${p.category}</small><div style="float:right;gap:5px;display:flex"><button onclick="editProduct('${id}')" class="btn-blue" style="padding:5px 10px;font-size:12px">Edit</button>${currentUser.role== 'ceo'? `<button onclick="deleteProduct('${id}')" class="btn-danger" style="padding:5px 10px;font-size:12px">Del</button>` : ''}</div></div>`;
+    })
+    if(productList.innerHTML === '') productList.innerHTML = '<p style="text-align:center;color:var(--muted)">No services found</p>'
+  }
+
+  function buildOrders(){
+    if(currentUser.role == 'reception') return;
+    ordersList.innerHTML = '';
+    if(Object.keys(orders).length === 0){ ordersList.innerHTML = '<p>No requests yet</p>'; return; }
+    Object.entries(orders).reverse().forEach(([id,o])=>{
+      let statusColor = o.status=='Completed'? 'var(--green)' : 'var(--accent)';
+      ordersList.innerHTML += `
+      <div class="order-card">
+        <b>Request #${id.slice(-6)}</b> - R${o.total} - <span style="color:${statusColor};font-weight:700">${o.status}</span><br>
+        <small>${new Date(o.date).toLocaleString()}</small><br>
+        <small><b>Customer:</b> ${o.customerName || 'Guest'} | ${o.customerPhone || o.user} | ${o.customerEmail || ''}</small><br>
+        <small>${o.items.map(i=>`${i.name} x${i.qty}`).join(', ')}</small><br>
+        <div style="display:flex;gap:5px;margin-top:8px;flex-wrap:wrap">
+          <button class="btn-blue" onclick="openInvoiceModal('${id}')">📄 Invoice</button>
+          <button class="btn-green" onclick="updateOrderStatus('${id}','Completed')">Mark Complete</button>
+          <button class="btn-gray" onclick="updateOrderStatus('${id}','Pending')">Mark Pending</button>
+          ${currentUser.role== 'ceo' || currentUser.role== 'manager'? `<button class="btn-danger" onclick="deleteOrder('${id}')">Delete</button>` : ''}
+        </div>
+      </div>`;
+    })
+  }
+
+  window.updateOrderStatus = (id, status) => { set(ref(db, 'psm-auto-and-services/requests/' + id + '/status'), status); }
+  window.deleteOrder = (id) => { if(currentUser.role!= 'ceo' && currentUser.role!= 'manager') return alert('No permission'); if(confirm('Delete this request?')) remove(ref(db, 'psm-auto-and-services/requests/' + id)) }
+
+  window.openInvoiceModal = (id) => {
+    currentInvoiceId = id; let o = orders[id];
+    document.getElementById('invCustName').value = o.customerName || '';
+    document.getElementById('invCustPhone').value = o.customerPhone || '';
+    document.getElementById('invCustEmail').value = o.customerEmail || '';
+    document.getElementById('invCustAddress').value = o.customerAddress || '';
+    document.getElementById('invoiceModal').style.display = 'flex';
+  }
+
+  window.downloadFinalInvoice = () => {
+    let o = orders[currentInvoiceId];
+    let custName = document.getElementById('invCustName').value || o.customerName || 'Guest';
+    let custPhone = document.getElementById('invCustPhone').value || o.customerPhone || '';
+    let custEmail = document.getElementById('invCustEmail').value || o.customerEmail || '';
+    let addTax = document.getElementById('invTaxToggle').checked;
+    let isPaid = document.getElementById('invPaidToggle').checked;
+    let subtotal = o.total;
+    let tax = addTax? subtotal * 0.15 : 0;
+    let grandTotal = subtotal + tax;
+
+    const doc = new jsPDF();
+    doc.addImage(COMPANY_LOGO, 'JPEG', 14, 12, 18, 18);
+    doc.setFontSize(12); doc.setFont(undefined, 'bold');
+    doc.text(COMPANY_NAME, 36, 16);
+    doc.setFontSize(8); doc.setFont(undefined, 'normal');
+    doc.text(`Reg: ${COMPANY_REG}`, 36, 21);
+    doc.text(`${COMPANY_ADDRESS}`, 36, 25);
+    doc.text(`Bank: ${COMPANY_BANK} | Acc: ${COMPANY_ACC}`, 36, 29);
+
+    doc.setFontSize(14); doc.setFont(undefined, 'bold');
+    doc.text("TAX INVOICE", 160, 16, {align: "right"});
+    doc.setFontSize(9);
+    doc.text(`Invoice #: ${currentInvoiceId.slice(-6)}`, 160, 21, {align: "right"});
+    doc.text(`Date: ${new Date(o.date).toLocaleDateString()}`, 160, 25, {align: "right"});
+
+    doc.line(14, 40, 196, 40);
+    doc.setFontSize(10); doc.setFont(undefined, 'bold'); doc.text("BILL TO:", 14, 47);
+    doc.setFontSize(9); doc.setFont(undefined, 'normal');
+    doc.text(custName, 14, 52); doc.text(custPhone, 14, 56); doc.text(custEmail, 14, 60);
+
+    let y = 72;
+    doc.setFont(undefined, 'bold');
+    doc.text("Service", 14, y); doc.text("Qty", 110, y, {align: "right"}); doc.text("Rate", 145, y, {align: "right"}); doc.text("Amount", 195, y, {align: "right"});
+    y += 3; doc.line(14, y, 196, y); y += 6; doc.setFont(undefined, 'normal');
+
+    o.items.forEach(i=>{
+      doc.text(i.name.substring(0,40), 14, y);
+      doc.text(i.qty.toString(), 110, y, {align: "right"});
+      doc.text(`R${i.price.toLocaleString()}`, 145, y, {align: "right"});
+      doc.text(`R${(i.price*i.qty).toLocaleString()}`, 195, y, {align: "right"});
+      y += 7;
+    });
+
+    y += 2; doc.line(120, y, 196, y); y += 6;
+    doc.text(`Subtotal: R${subtotal.toLocaleString()}.00`, 195, y, {align: "right"}); y += 6;
+    if(addTax){ doc.text(`VAT 15%: R${tax.toLocaleString()}.00`, 195, y, {align: "right"}); y += 6; }
+    doc.setFont(undefined, 'bold');
+    doc.text(`TOTAL: R${grandTotal.toLocaleString()}.00`, 195, y, {align: "right"});
+
+    if(isPaid){ doc.setFontSize(22); doc.setTextColor(0, 184, 148); doc.text("PAID", 105, 120, {align: "center", angle: 45}); doc.setTextColor(0,0,0); }
+
+    doc.setFontSize(8);
+    doc.text(`Bank: ${COMPANY_BANK} ${COMPANY_ACC} | WhatsApp: ${COMPANY_PHONE3}`, 105, 280, {align: "center"});
+    doc.text("Parts Warranty: 6 Months | Labour Warranty: 3 Months | Payment: 15 Days", 105, 286, {align: "center"});
+    doc.save(`PSM-Invoice-${currentInvoiceId.slice(-6)}.pdf`);
+    document.getElementById('invoiceModal').style.display='none';
+  }
+
+  window.downloadQuickInvoice = () => {
+    let name = document.getElementById('quickInvName').value;
+    let phone = document.getElementById('quickInvPhone').value;
+    let email = document.getElementById('quickInvEmail').value;
+    let item = document.getElementById('quickInvItem').value;
+    let qty = Number(document.getElementById('quickInvQty').value) || 1;
+    let price = Number(document.getElementById('quickInvPrice').value) || 0;
+    let addTax = document.getElementById('quickInvTax').checked;
+    let isPaid = document.getElementById('quickInvPaid').checked;
+
+    if(!name ||!item ||!price) return alert('Please fill Name, Service and Price');
+
+    let subtotal = qty * price;
+    let tax = addTax? subtotal * 0.15 : 0;
+    let grandTotal = subtotal + tax;
+    let invId = Date.now().toString();
+
+    const order = {
+      user: 'Walk-In',
+      customerName: name,
+      customerPhone: phone,
+      customerEmail: email,
+      items: [{name: item, price: price, qty: qty, category: 'Walk-In'}],
+      total: grandTotal,
+      date: new Date().toISOString(),
+      status: isPaid? 'Completed' : 'Pending',
+      type: 'Walk-In Invoice'
+    };
+    set(ref(db, 'psm-auto-and-services/requests/' + invId), order);
+
+    const doc = new jsPDF();
+    doc.addImage(COMPANY_LOGO, 'JPEG', 14, 12, 18, 18);
+    doc.setFontSize(12); doc.setFont(undefined, 'bold');
+    doc.text(COMPANY_NAME, 36, 16);
+    doc.setFontSize(14); doc.setFont(undefined, 'bold');
+    doc.text("TAX INVOICE", 160, 16, {align: "right"});
+    doc.line(14, 32, 196, 32);
+    doc.setFontSize(10); doc.setFont(undefined, 'bold'); doc.text("BILL TO:", 14, 39);
+    doc.setFontSize(9); doc.setFont(undefined, 'normal');
+    doc.text(`Name: ${name}`, 14, 44); doc.text(`Phone: ${phone}`, 14, 48); doc.text(`Email: ${email}`, 14, 52);
+
+    let y = 64;
+    doc.setFont(undefined, 'bold');
+    doc.text("Service", 14, y); doc.text("Qty", 110, y, {align: "right"}); doc.text("Rate", 145, y, {align: "right"}); doc.text("Amount", 195, y, {align: "right"});
+    y += 3; doc.line(14, y, 196, y); y += 6; doc.setFont(undefined, 'normal');
+    doc.text(item.substring(0,40), 14, y); doc.text(qty.toString(), 110, y, {align: "right"}); doc.text(`R${price.toLocaleString()}`, 145, y, {align: "right"}); doc.text(`R${subtotal.toLocaleString()}`, 195, y, {align: "right"});
+
+    y += 10; doc.line(120, y, 196, y); y += 6;
+    if(addTax) { doc.text(`Subtotal: R${subtotal.toLocaleString()}.00`, 195, y, {align: "right"}); y += 6; doc.text(`VAT 15%: R${tax.toLocaleString()}.00`, 195, y, {align: "right"}); y += 6; }
+    doc.setFont(undefined, 'bold');
+    doc.text(`TOTAL: R${grandTotal.toLocaleString()}.00`, 195, y, {align: "right"});
+
+    if(isPaid){ doc.setFontSize(22); doc.setTextColor(0, 184, 148); doc.text("PAID", 105, 120, {align: "center", angle: 45}); doc.setTextColor(0,0,0); }
+
+    doc.setFontSize(8);
+    doc.text(`Bank: ${COMPANY_BANK} ${COMPANY_ACC} | WhatsApp: ${COMPANY_PHONE3}`, 105, 280, {align: "center"});
+    doc.save(`PSM-QuickInvoice-${invId.slice(-6)}.pdf`);
+    document.getElementById('quickInvoiceModal').style.display='none';
+    alert('✅ Walk-In Invoice saved to Admin & PDF downloaded!')
+  }
+
+  window.editProduct = (id) => { if(currentUser.role == 'reception') return alert('No permission'); let p = products[id]; editingId = id; pName.value = p.name; pCat.value = p.category; pImg.value = p.img; pPrice.value = p.price; pOldPrice.value = p.oldPrice; pStock.value = p.stock; pDesc.value = p.desc; formTitle.innerText = "✏️ Editing: " + p.name; saveBtn.innerText = "Update Service"; saveBtn.style.background = "var(--blue)"; cancelBtn.style.display = "block"; document.getElementById('tab-products').scrollIntoView(); }
+  window.cancelEdit = () => { editingId = null; [pName,pImg,pPrice,pOldPrice,pStock,pDesc].forEach(i=>i.value=''); formTitle.innerText = "➕ Add Service"; saveBtn.innerText = "Save Service"; saveBtn.style.background = "var(--accent)"; cancelBtn.style.display = "none"; }
+  window.saveProduct = () => { if(currentUser.role == 'reception') return alert('No permission'); let productData = { name: pName.value.trim(), category: pCat.value, img: pImg.value.trim() || COMPANY_LOGO, price: Number(pPrice.value) || 0, oldPrice: Number(pOldPrice.value) || 0, stock: Number(pStock.value) || 0, desc: pDesc.value.trim() }; if(!productData.name){ return alert('Please enter service name') } if(editingId){ set(ref(db, 'psm-auto-and-services/categories/' + editingId), productData).then(()=>{ alert('Service Updated!'); cancelEdit(); }).catch(err=> alert('Error: ' + err.message)); } else { let id = Date.now().toString(); set(ref(db, 'psm-auto-and-services/categories/' + id), productData).then(()=>{ [pName,pImg,pPrice,pOldPrice,pStock,pDesc].forEach(i=>i.value=''); alert('Service Added!'); }).catch(err=> alert('Error: ' + err.message)); } }
+
+  function buildStockList(){ stockList.innerHTML = ''; Object.entries(products).forEach(([id,p])=>{ stockList.innerHTML += `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid var(--border);border-radius:8px;margin:5px 0"><div><b>${p.name}</b><br><small class="${p.stock<10?'stock-low':''}">Stock: ${p.stock}</small></div><div><input type="number" id="stock_${id}" value="0" style="width:80px"><button class="btn-green" onclick="updateStock('${id}')">+ Add</button></div></div>`; }) }
+
+  // PSM SERVICES - PRICES EDITABLE
+  window.seedDatabase = () => {
+    if(currentUser.role!= 'ceo' && currentUser.role!= 'manager') return alert('No permission');
+    const defaultData = [
+      {name:"Engine Overhaul", category:"Automotive", price:15000, stock:10, img:COMPANY_LOGO, desc:"Full rebuild + 6 months parts warranty"},
+      {name:"Diagnostics", category:"Automotive", price:450, stock:100, img:COMPANY_LOGO, desc:"Full vehicle scan"},
+      {name:"CAT Dump Truck Engine Rebuild", category:"Mine Trucks", price:85000, stock:5, img:COMPANY_LOGO, desc:"24/7 on-site support"},
+      {name:"Bell Haul Truck Hydraulics", category:"Mine Trucks", price:22000, stock:5, img:COMPANY_LOGO, desc:"Diffs & hydraulics"},
+      {name:"Excavator Full Rebuild", category:"Excavators", price:65000, stock:3, img:COMPANY_LOGO, desc:"CAT, Komatsu, Hitachi"},
+      {name:"Hydraulic System Repair", category:"Excavators", price:12000, stock:10, img:COMPANY_LOGO, desc:"Undercarriage included"},
+      {name:"TLB Transmission Repair", category:"TLB", price:18000, stock:5, img:COMPANY_LOGO, desc:"JCB, CAT, Bell certified"},
+      {name:"Grader Blade Hydraulics", category:"Graders", price:9500, stock:5, img:COMPANY_LOGO, desc:"Motor grader service"},
+      {name:"Water Truck Emergency Repair", category:"Support", price:7500, stock:10, img:COMPANY_LOGO, desc:"Emergency callouts Limpopo"}
+    ];
+    defaultData.forEach(p=>{ let id = Date.now().toString() + Math.random(); set(ref(db, 'psm-auto-and-services/categories/' + id), p); });
+    alert('✅ PSM AUTO Services loaded! All prices editable')
+  }
+
+  window.deleteProduct = (id) => { if(currentUser.role!= 'ceo') return alert('CEO only'); if(confirm('Delete this service?')) remove(ref(db, 'psm-auto-and-services/categories/' + id)) }
+  window.updateStock = (id) => { let add = parseInt(document.getElementById('stock_'+id).value); set(ref(db, 'psm-auto-and-services/categories/' + id + '/stock'), (products[id].stock||0) + add); document.getElementById('stock_'+id).value = 0; }
+
+  window.addToCart = (id) => { let p = products[id]; let item = cart.find(x=>x.id==id); if(item){ item.qty++ } else { cart.push({id,name:p.name,price:p.price,qty:1,category:p.category}) } updateCart(); renderProducts(); renderClientProducts(); }
+  window.decreaseQty = (id) => {
+    let item = cart.find(x=>x.id==id);
+    if(item){
+      item.qty--;
+      if(item.qty <= 0){
+        cart = cart.filter(x=>x.id!=id);
+      }
+    }
+    updateCart();
+    renderProducts();
+    renderClientProducts();
+  }
+
+  function updateCart(){
+    cartBar.style.display = cart.length?'block':'none'; clientCartBar.style.display = cart.length?'block':'none';
+    let count = cart.reduce((a,b)=>a+b.qty,0); let total = cart.reduce((a,b)=>a+b.qty*b.price,0);
+    if(cartCount) cartCount.innerText = count; if(clientCartCount) clientCartCount.innerText = count;
+    if(cartTotal) cartTotal.innerText = total; if(clientCartTotal) clientCartTotal.innerText = total;
+  }
+
+  window.openCustomerModal = () => {
+    if(cart.length === 0) return alert('Cart empty');
+    document.getElementById('waChoiceContainer').innerHTML = `
+    <div class="wa-choice">
+      <b>Choose WhatsApp Number:</b>
+      <label><input type="radio" name="waNum" value="27799097420" checked> 📞 079 909 7420</label>
+      <label><input type="radio" name="waNum" value="27796141463"> 📞 079 614 1463</label>
+      <label><input type="radio" name="waNum" value="27793022406"> 📞 079 302 2406</label>
+    </div>`;
+    document.getElementById('customerModal').style.display = 'flex';
+  }
+
+  window.sendQuote = () => {
+    let name = document.getElementById('custName').value.trim(); let phone = document.getElementById('custPhone').value.trim(); let email = document.getElementById('custEmail').value.trim();
+    let selectedWA = document.querySelector('input[name="waNum"]:checked').value;
+    if(!name ||!phone) return alert('Please enter Name and Phone');
+    const orderId = Date.now().toString();
+    const order = { user: isClientMode? name : currentUser.email, customerName: name, customerPhone: phone, customerEmail: email, items: cart, total: cart.reduce((a,b)=>a+b.qty*b.price,0), date: new Date().toISOString(), status: 'Pending' };
+    set(ref(db, 'psm-auto-and-services/requests/' + orderId), order);
+    let msg = `🚛 ${COMPANY_NAME} SERVICE REQUEST\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\n` + cart.map(i=>`${i.name} x${i.qty} - R${i.price}`).join('\n') + `\nTotal: R${order.total}\n\n🏦 ${COMPANY_BANK} ${COMPANY_ACC}\n📱 Send proof to WhatsApp\nPayment due: 15 days`;
+    window.open(`https://wa.me/${selectedWA}?text=${encodeURIComponent(msg)}`);
+    cart = []; updateCart(); renderProducts(); renderClientProducts();
+    document.getElementById('customerModal').style.display='none'; document.getElementById('custName').value=''; document.getElementById('custPhone').value=''; document.getElementById('custEmail').value='';
+    alert('Request sent & saved to Admin!')
+  }
+
+  window.downloadReport = () => {
+    const doc = new jsPDF(); doc.text(`${COMPANY_NAME} Report`, 10, 10);
+    doc.text(`Total Services: ${Object.keys(products).length}`, 10, 20);
+    doc.text(`Total Requests: ${Object.values(products).reduce((a,b)=>a+(b.stock||0),0)}`, 10, 30);
+    doc.text(`Pending: ${Object.values(orders).filter(o=>o.status=='Pending').length}`, 10, 40);
+    doc.text(`Generated: ${new Date().toLocaleString()}`, 10, 50); doc.save("PSM-Report.pdf");
+  }
+
+  window.downloadCSV = () => {
+    if(Object.keys(orders).length === 0) return alert('No requests to export');
+    let csv = 'Request ID,Date,Customer Name,Phone,Email,Services,Total R,Status\n';
+    Object.entries(orders).forEach(([id,o])=>{
+      let items = o.items.map(i=>`${i.name} x${i.qty}`).join('; '); let date = new Date(o.date).toLocaleDateString();
+      csv += `"${id.slice(-6)}","${date}","${o.customerName||'Guest'}","${o.customerPhone||''}","${o.customerEmail||''}","${items}",${o.total},"${o.status}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }); const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob); link.download = `PSM-Requests-${new Date().toISOString().split('T')[0]}.csv`; link.click();
+  }
+
+  function setClientLink(){ let link = window.location.origin + window.location.pathname + '?client=1'; if(document.getElementById('clientShareLink')) document.getElementById('clientShareLink').value = link; }
+  window.copyClientLink = () => { let link = document.getElementById('clientShareLink'); link.select(); document.execCommand('copy'); alert('Service link copied! 📋'); }
+  window.shareClientWhatsApp = () => { let link = document.getElementById('clientShareLink').value; let msg = `🚛 ${COMPANY_NAME} 🚛\n\nRequest mining & automotive services:\n${link}\n\n🏦 ${COMPANY_BANK}: ${COMPANY_ACC}\n📱 ${COMPANY_PHONE3}\nA Family Legacy of Keeping You Moving!`; window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`); }
+  window.toggleDark = () => { document.body.classList.toggle('dark-mode'); localStorage.setItem('darkMode', document.body.classList.contains('dark-mode')); }
+  if(localStorage.getItem('darkMode')==='true') document.body.classList.add('dark-mode');
+});
+
+// FORCE CLEAR CACHE ONCE
+if('caches' in window){ caches.keys().then(names => names.forEach(name => caches.delete(name))); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())); }
+localStorage.clear(); sessionStorage.clear(); console.log("Cache cleared");
+</script>
+</body>
+</html>
